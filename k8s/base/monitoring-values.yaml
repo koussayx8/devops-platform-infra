@@ -21,7 +21,11 @@ prometheus:
 
 grafana:
   enabled: true
-  adminPassword: admin123
+  # Create this Secret first, with the keys admin-user and admin-password.
+  admin:
+    existingSecret: grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
   grafana.ini:
     server:
       root_url: "%(protocol)s://%(domain)s/grafana"

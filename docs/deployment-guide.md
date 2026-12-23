@@ -458,6 +458,25 @@ kubectl get crd | grep elbv2
 
 ## Step 6: Deploy ArgoCD
 
+### 6.0 Create the Secrets
+
+Passwords are not stored in Git. The manifests read them from two Secrets, which must exist before
+ArgoCD syncs the applications. Run this from the repository root:
+
+```bash
+kubectl apply -f k8s/base/namespace.yaml
+
+kubectl create secret generic mysql-credentials -n ski-station \
+  --from-literal=root-password="$(openssl rand -hex 24)" \
+  --from-literal=password="$(openssl rand -hex 24)"
+
+kubectl create secret generic grafana-admin -n monitoring \
+  --from-literal=admin-user=admin \
+  --from-literal=admin-password="$(openssl rand -hex 24)"
+```
+
+Also replace the placeholder account ID `123456789012` in `k8s/base/deployment.yaml` with your own.
+
 ### 6.1 Automated Installation
 
 ```bash
@@ -637,8 +656,8 @@ GRAFANA_URL=$(kubectl get ingress grafana-ingress -n monitoring \
 
 echo "Grafana URL: http://$GRAFANA_URL"
 
-# Get Grafana admin password (if configured)
-kubectl get secret grafana -n monitoring \
+# Get Grafana admin password
+kubectl get secret grafana-admin -n monitoring \
   -o jsonpath="{.data.admin-password}" | base64 -d
 ```
 

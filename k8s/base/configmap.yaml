@@ -15,7 +15,7 @@
 #       datasource:
 #         url: jdbc:mysql://mysql-service:3306/stationSki?createDatabaseIfNotExist=true
 #         username: springuser
-#         password: springpassword
+#         password: ${SPRING_DATASOURCE_PASSWORD}
 #       jpa:
 #         hibernate:
 #           ddl-auto: update
