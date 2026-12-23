@@ -1,5 +1,12 @@
 # AWS EKS platform with Terraform and Argo CD
 
+<p><picture>
+  <source media="(max-width: 700px)" srcset="docs/images/hydatis-phone.webp">
+  <img src="docs/images/hydatis.webp" width="100%" alt="Multi-zone AWS, as reusable Terraform. A drawing of the platform: network zones, servers, workloads and a shared load balancer.">
+</picture></p>
+
+*An illustration with three zones. The code in this repository uses two.*
+
 Infrastructure as code for a Kubernetes platform on AWS. Terraform builds the network and the EKS
 cluster, Argo CD delivers the application from Git, and Prometheus and Grafana monitor it. The example
 workload is a small ski station application: an Angular frontend, a Spring Boot API and MySQL.
